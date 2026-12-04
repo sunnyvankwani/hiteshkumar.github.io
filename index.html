@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hitest Kumar – Computer Science Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef1f6; --card:#ffffff; --ink:#14213d; --muted:#53607a; --line:#cfd6e4;
+  --accent:#2b59ff; --accent-ink:#ffffff; --code-bg:#14213d; --code-fg:#dfe6f7; --code-key:#8fb0ff; --code-str:#7fe0b0;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1626; --card:#172036; --ink:#e8edf8; --muted:#9aa8c4; --line:#2a3552;
+    --accent:#7d9bff; --accent-ink:#0f1626; --code-bg:#0a101d; --code-fg:#dfe6f7; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1626; --card:#172036; --ink:#e8edf8; --muted:#9aa8c4; --line:#2a3552;
+  --accent:#7d9bff; --accent-ink:#0f1626; --code-bg:#0a101d; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Space Grotesk",system-ui,sans-serif;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:40px 40px;background-position:-1px -1px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:10}
+.wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:700;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.nav nav{display:flex;gap:22px}
+.nav a{color:var(--muted);text-decoration:none;font-size:15px}
+.nav a:hover,.nav a:focus-visible{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.hero{padding:84px 0 72px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+h1{font-size:clamp(44px,7.5vw,84px);line-height:.98;letter-spacing:-.035em;margin:0 0 22px;font-weight:700}
+.lead{font-size:20px;color:var(--muted);max-width:30em;margin:0 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:500;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+.code{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:22px 24px;font:400 14.5px/1.75 "IBM Plex Mono",ui-monospace,monospace;
+  box-shadow:8px 8px 0 var(--accent);overflow-x:auto}
+.code .k{color:var(--code-key)} .code .s{color:var(--code-str)}
+.code .dots{display:flex;gap:6px;margin-bottom:14px}
+.code .dots i{width:10px;height:10px;border-radius:50%;background:#3b4a70}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0 0 28px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about p{margin:0 0 16px;max-width:34em}
+.facts{list-style:none;margin:0;padding:0;border:1px solid var(--line);background:var(--card);border-radius:10px}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.facts li:last-child{border:0}
+.facts span:first-child{color:var(--muted)}
+.facts span:last-child{text-align:right;font-weight:500}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.skill h3{margin:0 0 10px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font:400 13.5px "IBM Plex Mono",monospace;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.projects{display:grid;gap:20px}
+.proj{display:grid;grid-template-columns:1fr auto;gap:8px 24px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:24px}
+.proj h3{margin:0;font-size:22px}
+.proj p{grid-column:1/2;margin:0;color:var(--muted);max-width:40em}
+.proj .chips{grid-column:1/2;margin-top:8px}
+.proj a{grid-row:1;grid-column:2;color:var(--accent);font-weight:500;text-decoration:none;align-self:start}
+.proj a:hover{text-decoration:underline}
+.edu{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;max-width:640px}
+.edu h3{margin:0 0 4px;font-size:21px}
+.edu p{margin:0;color:var(--muted)}
+.contact{text-align:left}
+.contact p{max-width:30em;color:var(--muted);margin:0 0 24px}
+.mail{font-size:clamp(22px,4vw,36px);font-weight:700;letter-spacing:-.02em;color:var(--accent);text-decoration:none;word-break:break-all}
+.links{display:flex;gap:20px;margin-top:22px;flex-wrap:wrap}
+.links a{color:var(--ink);text-underline-offset:4px}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:760px){
+  .hero,.about{grid-template-columns:1fr}
+  .hero{padding-top:48px}
+  .nav nav{gap:14px}
+  .proj{grid-template-columns:1fr}
+  .proj a{grid-row:auto;grid-column:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top">Hitest Kumar</a>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Hitest Kumar</h1>
+      <p class="lead">Computer science student who likes building software that works, from the first line of code to the last bug fix.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="code" role="img" aria-label="A code snippet describing Hitest Kumar">
+      <div class="dots"><i></i><i></i><i></i></div>
+<span class="k">const</span> hitest = {<br>
+&nbsp;&nbsp;role: <span class="s">"CS student"</span>,<br>
+&nbsp;&nbsp;focus: [<span class="s">"web"</span>, <span class="s">"AI"</span>, <span class="s">"DSA"</span>],<br>
+&nbsp;&nbsp;learning: <span class="s">"every day"</span>,<br>
+&nbsp;&nbsp;openTo: <span class="s">"internships"</span><br>
+};
+    </div>
+  </div>
+</div>
+
+<div class="wrap"><section id="about">
+  <h2>About me</h2>
+  <div class="about">
+    <div>
+      <p>I’m a computer science student who enjoys turning ideas into working programs. I like understanding how things work underneath, whether that’s an algorithm, a database query or a web request.</p>
+      <p>Outside of class I build side projects, practise problem solving and pick up new tools. I’m looking for internships and projects where I can learn from a team and contribute.</p>
+    </div>
+    <ul class="facts">
+      <li><span>Studying</span><span>Computer Science</span></li>
+      <li><span>Interests</span><span>Web, AI, problem solving</span></li>
+      <li><span>Languages</span><span>English</span></li>
+      <li><span>Status</span><span>Open to internships</span></li>
+    </ul>
+  </div>
+</section></div>
+
+<div class="wrap"><section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill"><h3>Languages</h3><div class="chips"><span>Python</span><span>JavaScript</span><span>C++</span><span>Java</span><span>SQL</span></div></div>
+    <div class="skill"><h3>Web</h3><div class="chips"><span>HTML</span><span>CSS</span><span>React</span><span>Node.js</span></div></div>
+    <div class="skill"><h3>Core CS</h3><div class="chips"><span>Data structures</span><span>Algorithms</span><span>OOP</span><span>DBMS</span></div></div>
+    <div class="skill"><h3>Tools</h3><div class="chips"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Linux</span></div></div>
+  </div>
+</section></div>
+
+<div class="wrap"><section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <article class="proj">
+      <h3>Green Desert</h3>
+      <a href="#" aria-label="View Green Desert on GitHub">View code</a>
+      <p>An offline AI plant monitoring app with a React frontend and a Node.js server, built to help track plant health without needing an internet connection.</p>
+      <div class="chips"><span>React</span><span>Node.js</span><span>AI</span></div>
+    </article>
+    <article class="proj">
+      <h3>Personal portfolio site</h3>
+      <a href="#" aria-label="View portfolio source">View code</a>
+      <p>This one-page site, written in plain HTML and CSS with a layout that adapts to phones and supports light and dark mode.</p>
+      <div class="chips"><span>HTML</span><span>CSS</span></div>
+    </article>
+    <article class="proj">
+      <h3>Your next project</h3>
+      <a href="#" aria-label="View project">View code</a>
+      <p>Add a short description here: what it does, what you built and what you learned.</p>
+      <div class="chips"><span>Python</span><span>SQL</span></div>
+    </article>
+  </div>
+</section></div>
+
+<div class="wrap"><section id="education">
+  <h2>Education</h2>
+  <div class="edu">
+    <h3>Bachelor of Science in Computer Science</h3>
+    <p>Your university, expected graduation year</p>
+  </div>
+</section></div>
+
+<div class="wrap"><section id="contact" class="contact">
+  <h2>Contact</h2>
+  <p>Have an internship, project or idea in mind? Send me a message and I’ll reply soon.</p>
+  <a class="mail" href="mailto:hitest.kumar@example.com">hitest.kumar@example.com</a>
+  <div class="links"><a href="#">GitHub</a><a href="#">LinkedIn</a></div>
+</section></div>
+</main>
+
+<footer><div class="wrap">© 2026 Hitest Kumar</div></footer>
+</body>
+</html>
